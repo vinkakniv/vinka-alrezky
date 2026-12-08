@@ -1,167 +1,325 @@
-export default function Experience() {
-  const experiences = [
-    {
-      year: "2025",
-      title: "System Analyst Intern",
-      company: "Otoritas Jasa Keuangan",
-      description: "Currently working as a System Analyst Intern at OJK. Learning about fintech and getting hands-on experience with real projects in the financial sector.",
-      type: "work",
-      icon: "🏢"
-    },
-    {
-      year: "2025",
-      title: "Teaching Assistant - Calculus 1",
-      company: "Faculty of Computer Science, Universitas Indonesia",
-      description: "Helping students with calculus by creating problem sets, grading assignments, and providing one-on-one tutoring when they need it.",
-      type: "education",
-      icon: "📐"
-    },
-    {
-      year: "2024",
-      title: "Amartha STEAM Fellowship Scholarship Awardee",
-      company: "Amartha",
-      description: "Received a scholarship for excellence in STEAM fields. Worked on humanitarian tech projects focused on solving community problems through technology.",
-      type: "achievement",
-      icon: "🏆"
-    },
-    {
-      year: "2024",
-      title: "Teaching Assistant - Platform-Based Programming",
-      company: "Faculty of Computer Science, Universitas Indonesia",
-      description: "Mentored 16 students in platform-based programming. Led tutorial sessions, provided assignment feedback, and helped with debugging when they got stuck.",
-      type: "education",
-      icon: "💻"
-    },
-    {
-      year: "2023",
-      title: "Staff of Mentor - Foundations of Programming with Python",
-      company: "Faculty of Computer Science, Universitas Indonesia",
-      description: "Guided new students learning Python programming. Regular mentoring sessions, assignment reviews, and helping them navigate both coding and campus life.",
-      type: "education",
-      icon: "👩‍🏫"
-    },
-    {
-      year: "2022-2023",
-      title: "Head of Public Relations, Publication & Documentation",
-      company: "Gapura Goes to School 2023",
-      description: "Managed social media platforms and designed promotional materials. Also handled photography and videography to document the event.",
-      type: "organization",
-      icon: "📱"
-    },
-    {
-      year: "2022",
-      title: "Started My Journey at Computer Science UI! 🎉",
-      company: "Universitas Indonesia",
-      description: "Started my Computer Science journey at UI. The beginning was challenging with the fast pace, but gradually found my rhythm and discovered my passion for technology.",
-      type: "education",
-      icon: "🎓"
-    },
-    {
-      year: "2020-2022",
-      title: "Leader & Secretary at Akademik SIGMA",
-      company: "SMA Negeri 4 Kendari",
-      description: "Led weekly math study sessions and organized academic competitions. Also handled administrative tasks like documentation and correspondence as Secretary.",
-      type: "organization",
-      icon: "📚"
-    },
-    {
-      year: "2019-2022",
-      title: "High School Years in Kendari",
-      company: "SMA Negeri 4 Kendari",
-      description: "High school during COVID era meant lots of online classes and virtual learning. This experience with technology actually sparked my interest in Computer Science.",
-      type: "education",
-      icon: "🏫"
-    },
-    {
-      year: "2016-2019",
-      title: "Middle School Adventure",
-      company: "SMP Negeri 1 Kendari",
-      description: "Left my hometown to attend middle school. It was my first time living away from home and adapting to a new environment.",
-      type: "education",
-      icon: "🌟"
-    },
-    {
-      year: "2010-2016",
-      title: "Elementary School",
-      company: "SD Negeri 1 Wawotobi",
-      description: "Elementary school days in my hometown. Learning the basics while enjoying childhood - simple times with good memories.",
-      type: "education",
-      icon: "🌱"
-    },
-    {
-      year: "2004",
-      title: "Born and Raised in Unaaha! 🎂",
-      company: "Southeast Sulawesi",
-      description: "September 25, 2004 - hello world! Born in Unaaha, a small town in Southeast Sulawesi. Small town, big dreams - that's where my story begins.",
-      type: "personal",
-      icon: "🏠"
-    }
-  ];
+import { useState } from "react";
+
+interface ExperienceItem {
+  year: string;
+  title: string;
+  organization: string;
+  tag: string;
+  description: string;
+}
+
+const WORK_EXPERIENCES: ExperienceItem[] = [
+  {
+    year: "2026",
+    title: "Tech Apprentice",
+    organization: "Apple Developer Academy @ UC, Jakarta",
+    tag: "Professional Development",
+    description:
+      "Worked across 5 iOS applications, delivering 20+ product features using Apple technologies. Collaborated with a cross-functional team to define product requirements, prioritize features, and turn ideas into working products.",
+  },
+  {
+    year: "2025",
+    title: "System Analyst Intern",
+    organization: "Otoritas Jasa Keuangan (OJK)",
+    tag: "Internship",
+    description:
+      "Worked on digital licensing systems in the financial sector, analyzing business workflows, conducting UAT across 20+ scenarios, and identifying opportunities to improve system efficiency.",
+  },
+  {
+    year: "2025",
+    title: "Product Management Intern",
+    organization: "Badan Riset dan Inovasi Nasional (BRIN)",
+    tag: "Internship",
+    description:
+      "Translated stakeholder needs into product requirements, coordinated feature development with the Scrum team, and conducted 50+ test scenarios for an infectious disease monitoring platform.",
+  },
+  {
+    year: "2024–2026",
+    title: "Teaching Assistant",
+    organization: "Faculty of Computer Science, Universitas Indonesia",
+    tag: "Part-time",
+    description:
+      "Supported undergraduate learning across Software Engineering Project, Platform-Based Programming, and Calculus. Mentored and assessed 100+ students through tutorials, code reviews, and technical assignment guidance.",
+  },
+];
+
+const LEADERSHIP_ACTIVITIES: ExperienceItem[] = [
+  {
+    year: "2026",
+    title: "Saraswati Fellowship Awardee",
+    organization: "Saraswati Fellowship",
+    tag: "Fellowship",
+    description:
+      "Joined a fellowship program focused on personal growth, leadership, and professional development through mentoring and collaborative learning.",
+  },
+  {
+    year: "2025–2026",
+    title: "Software Engineer Researcher",
+    organization: "Toyota Software Engineer Bootcamp",
+    tag: "Research",
+    description:
+      "Selected among the top 8% of applicants. Explored vehicle architecture, CAN bus embedded systems, and industrial software engineering while contributing to a research project funded with IDR 20 million.",
+  },
+  {
+    year: "2025–2026",
+    title: "UX Researcher",
+    organization: "SafeHome, Universitas Indonesia",
+    tag: "Research",
+    description:
+      "Conducted user research for a gender-based violence support platform. Engaged government representatives, legal aid organizations, and marginalized communities to understand their needs and inform product development.",
+  },
+  {
+    year: "2024–2025",
+    title: "Amartha STEAM Fellowship Awardee",
+    organization: "Amartha Foundation",
+    tag: "Fellowship",
+    description:
+      "Selected as 1 of 50 fellows nationwide from over 1,000 applicants. Participated in an intensive program covering business planning, emerging technologies, sustainability, and impact-driven innovation.",
+  },
+  {
+    year: "2023–2024",
+    title: "Mentor — Foundations of Programming with Python",
+    organization: "Faculty of Computer Science, Universitas Indonesia",
+    tag: "Mentoring",
+    description:
+      "Guided first-year students in learning Python through regular mentoring sessions, assignment discussions, and debugging assistance.",
+  },
+  {
+    year: "2022–2023",
+    title: "Head of Public Relations, Publication & Documentation",
+    organization: "GAPURA Goes to School 2023",
+    tag: "Organization",
+    description:
+      "Led the public relations and publication division, managing social media, promotional materials, and event photography and videography.",
+  },
+  {
+    year: "2020–2022",
+    title: "Leader & Secretary at Akademik SIGMA",
+    organization: "SMA Negeri 4 Kendari",
+    tag: "Organization",
+    description:
+      "Led weekly mathematics study sessions, organized academic competitions, and managed organizational administration.",
+  },
+];
+
+const EARLIER_JOURNEY: ExperienceItem[] = [
+  {
+    year: "2022–2026",
+    title: "Bachelor of Computer Science (S.Kom.)",
+    organization: "Universitas Indonesia",
+    tag: "Education",
+    description:
+      "Studied Computer Science at the Faculty of Computer Science, exploring software engineering, system design, cybersecurity, and product development. Completed a thesis on a Deadline-Aware Scheduler using the Earliest Deadline First algorithm in Kubernetes.",
+  },
+  {
+    year: "2019–2022",
+    title: "High School",
+    organization: "SMA Negeri 4 Kendari",
+    tag: "Education",
+    description:
+      "Spent three years in high school in Kendari. Remote learning during the pandemic sparked my initial curiosity about technology and Computer Science.",
+  },
+  {
+    year: "2016–2019",
+    title: "Middle School",
+    organization: "SMP Negeri 1 Kendari",
+    tag: "Education",
+    description:
+      "Moved to Kendari to continue my education and began adapting to a new environment away from home.",
+  },
+  {
+    year: "2010–2016",
+    title: "Elementary School",
+    organization: "SD Negeri 1 Wawotobi",
+    tag: "Education",
+    description:
+      "Spent my early school years in Wawotobi, Southeast Sulawesi.",
+  },
+  {
+    year: "2004",
+    title: "Born in Unaaha",
+    organization: "Southeast Sulawesi, Indonesia",
+    tag: "Origin",
+    description:
+      "September 25, 2004. Born and raised in Southeast Sulawesi, where my journey began.",
+  },
+];
+
+function TimelineRow({
+  item,
+  isLast,
+}: {
+  item: ExperienceItem;
+  isLast: boolean;
+}) {
+  return (
+    <div className="relative pl-10">
+      {!isLast && (
+        <span
+          className="absolute left-[5px] top-3 -bottom-7 border-l border-gray-300 dark:border-white/15"
+          aria-hidden="true"
+        />
+      )}
+
+      <span
+        className="absolute left-0 top-1.5 w-3 h-3 rounded-full bg-white dark:bg-black border-2 border-gray-400 dark:border-gray-500"
+        aria-hidden="true"
+      />
+
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="font-semibold text-base md:text-lg text-black dark:text-white leading-snug">
+          {item.title}
+        </h3>
+
+        <span className="text-xs md:text-sm text-dark-grey dark:text-gray-400 tabular-nums">
+          {item.year}
+        </span>
+      </div>
+
+      <p className="text-sm text-dark-grey dark:text-gray-400 mt-0.5">
+        {item.organization} · {item.tag}
+      </p>
+
+      <p className="text-sm text-black/80 dark:text-gray-300 mt-2 leading-relaxed">
+        {item.description}
+      </p>
+    </div>
+  );
+}
+
+function TimelineSection({
+  title,
+  items,
+}: {
+  title: string;
+  items: ExperienceItem[];
+}) {
+  return (
+    <section>
+      <h3 className="font-semibold text-xl md:text-2xl text-black dark:text-white mb-7">
+        {title}
+      </h3>
+
+      <div className="flex flex-col gap-7">
+        {items.map((item, idx) => (
+          <TimelineRow
+            key={`${item.year}-${item.title}`}
+            item={item}
+            isLast={idx === items.length - 1}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ExpandableTimelineSection({
+  title,
+  items,
+  isOpen,
+  onToggle,
+  buttonLabel,
+}: {
+  title: string;
+  items: ExperienceItem[];
+  isOpen: boolean;
+  onToggle: () => void;
+  buttonLabel: string;
+}) {
+  const sectionId = `timeline-${title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")}`;
 
   return (
-    <section className="py-16 md:py-24">
-      <div className="max-w-5xl mx-auto px-4 md:px-6">
-        <div className="text-center mb-16 md:mb-20 animate-fade-in-up">
-          <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold text-apple-gray-900 dark:text-white mb-4 md:mb-6 tracking-tight">
-            Get to Know Me! 👋
-          </h3>
-          <p className="text-base md:text-lg lg:text-xl text-apple-gray-600 dark:text-apple-gray-400 leading-relaxed max-w-3xl mx-auto px-4">
-            Every step of my journey has shaped who I am today. Let me share my story with you!✨
-          </p>
-        </div>
+    <section>
+      <h3 className="font-semibold text-xl md:text-2xl text-black dark:text-white mb-7">
+        {title}
+      </h3>
 
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-apple-blue-500 to-apple-blue-600 transform md:-translate-x-px"></div>
-          
-          <div className="space-y-8 md:space-y-12">
-            {experiences.map((exp, index) => (
-              <div key={index} className={`relative flex items-center ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
-                {/* Timeline dot */}
-                <div className="absolute left-4 md:left-1/2 w-3 h-3 md:w-4 md:h-4 bg-apple-blue-600 rounded-full border-2 md:border-4 border-white dark:border-apple-dark-900 shadow-apple transform md:-translate-x-1/2 z-10"></div>
-                
-                {/* Content */}
-                <div className={`glass-apple dark:glass-apple-dark rounded-apple-lg p-4 md:p-8 shadow-apple hover:shadow-apple-lg transition-all duration-300 ml-10 md:ml-0 w-full ${index % 2 === 0 ? 'md:mr-8 md:w-5/12' : 'md:ml-8 md:w-5/12'} apple-card`}>
-                  <div className="flex flex-wrap items-center gap-2 md:gap-3 mb-3 md:mb-4">
-                    <span className="px-2 md:px-3 py-1 bg-apple-blue-100 dark:bg-apple-blue-900/30 text-apple-blue-600 dark:text-apple-blue-400 rounded-apple text-xs md:text-sm font-semibold">
-                      {exp.year}
-                    </span>
-                    <span className={`px-2 md:px-3 py-1 rounded-apple text-xs font-medium ${
-                      exp.type === 'work' 
-                        ? 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400'
-                        : exp.type === 'education'
-                        ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400'
-                        : exp.type === 'achievement'
-                        ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400'
-                        : exp.type === 'organization'
-                        ? 'bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400'
-                        : 'bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400'
-                    }`}>
-                      {exp.type === 'work' ? '💼 Work' 
-                       : exp.type === 'education' ? '🎓 Education'
-                       : exp.type === 'achievement' ? '🏆 Achievement'
-                       : exp.type === 'organization' ? '🌟 Organization'
-                       : '🏠 Personal'}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2 md:gap-3 mb-2 md:mb-3">
-                    <span className="text-lg md:text-2xl">{exp.icon}</span>
-                    <h4 className="text-lg md:text-xl font-bold text-apple-gray-900 dark:text-white leading-tight">
-                      {exp.title}
-                    </h4>
-                  </div>
-                  <p className="text-apple-blue-600 dark:text-apple-blue-400 font-semibold mb-2 md:mb-3 text-sm md:text-base">
-                    {exp.company}
-                  </p>
-                  <p className="text-apple-gray-600 dark:text-apple-gray-300 leading-relaxed text-sm md:text-base">
-                    {exp.description}
-                  </p>
-                </div>
-              </div>
+      <div
+        id={sectionId}
+        className={`grid transition-[grid-template-rows] duration-500 ease-in-out ${
+          isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="flex flex-col gap-7">
+            {items.map((item, idx) => (
+              <TimelineRow
+                key={`${item.year}-${item.title}`}
+                item={item}
+                isLast={idx === items.length - 1}
+              />
             ))}
           </div>
         </div>
       </div>
+
+      <div className="mt-6 pl-10">
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={isOpen}
+          aria-controls={sectionId}
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-black dark:border-white text-sm text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors duration-200"
+        >
+          <span>{isOpen ? "Show less" : buttonLabel}</span>
+
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={`transition-transform duration-200 ${
+              isOpen ? "rotate-180" : ""
+            }`}
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      </div>
     </section>
+  );
+}
+
+export default function Experience() {
+  const [showLeadership, setShowLeadership] = useState(false);
+  const [showJourney, setShowJourney] = useState(false);
+
+  return (
+    <div className="py-10 md:py-12">
+      <h2 className="font-semibold text-3xl md:text-4xl text-black dark:text-white mb-10 md:mb-12">
+        Experience
+      </h2>
+
+      <div className="flex flex-col gap-12 md:gap-14">
+        <TimelineSection
+          title="Work Experience"
+          items={WORK_EXPERIENCES}
+        />
+
+        <ExpandableTimelineSection
+          title="Leadership & Activities"
+          items={LEADERSHIP_ACTIVITIES}
+          isOpen={showLeadership}
+          onToggle={() => setShowLeadership((prev) => !prev)}
+          buttonLabel="Explore my activities"
+        />
+
+        <ExpandableTimelineSection
+          title="Earlier Journey"
+          items={EARLIER_JOURNEY}
+          isOpen={showJourney}
+          onToggle={() => setShowJourney((prev) => !prev)}
+          buttonLabel="Explore my journey"
+        />
+      </div>
+    </div>
   );
 }

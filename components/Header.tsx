@@ -1,145 +1,106 @@
-import { BsFillMoonStarsFill } from "react-icons/bs";
-import { AiOutlineDownload } from "react-icons/ai";
 import { useState } from "react";
+import { BsFillMoonStarsFill, BsFillSunFill } from "react-icons/bs";
 
 interface HeaderProps {
   darkmode: boolean;
   setDarkmode: (darkmode: boolean) => void;
 }
 
+const NAV_ITEMS = [
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "contact", label: "Contact" },
+];
+
 export default function Header({ darkmode, setDarkmode }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-40 py-4 px-6 md:px-12 lg:px-20 glass-apple dark:glass-apple-dark border-b border-apple-gray-200/30 dark:border-apple-dark-700/30">
-      <div className="flex items-center justify-between max-w-7xl mx-auto">
-        <div className="flex items-center gap-12">
-          <a 
-            href="#top"
-            onClick={(e) => {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            className="apple-button hover:scale-105 transition-transform duration-200 cursor-pointer"
-          >
-            <h1 className="text-2xl font-semibold text-apple-gray-900 dark:text-white tracking-tight hover:text-apple-blue-600 dark:hover:text-apple-blue-400 transition-colors duration-200">VA</h1>
-          </a>
-          
-          {/* Desktop Navigation */}
-          <ul className="hidden md:flex items-center gap-8">
-            <li>
-              <a href="#about" className="text-apple-gray-700 dark:text-apple-gray-300 hover:text-apple-blue-600 dark:hover:text-apple-blue-400 transition-all duration-200 font-medium text-sm tracking-wide">
-                About
-              </a>
-            </li>
-            <li>
-              <a href="#experience" className="text-apple-gray-700 dark:text-apple-gray-300 hover:text-apple-blue-600 dark:hover:text-apple-blue-400 transition-all duration-200 font-medium text-sm tracking-wide">
-                Experience
-              </a>
-            </li>
-            <li>
-              <a href="#skills" className="text-apple-gray-700 dark:text-apple-gray-300 hover:text-apple-blue-600 dark:hover:text-apple-blue-400 transition-all duration-200 font-medium text-sm tracking-wide">
-                Skills
-              </a>
-            </li>
+    <header className="fixed top-0 left-0 right-0 z-40 bg-white/80 dark:bg-black/80 backdrop-blur-md border-b border-gray-200/70 dark:border-white/10">
+      <nav className="max-w-5xl mx-auto px-5 md:px-8 h-14 flex items-center justify-between">
+        <a
+          href="#about"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+          className="text-base font-semibold tracking-tight text-black dark:text-white hover:opacity-70 transition-opacity"
+        >
+          VA
+        </a>
 
-            <li>
-              <a href="#projects" className="text-apple-gray-700 dark:text-apple-gray-300 hover:text-apple-blue-600 dark:hover:text-apple-blue-400 transition-all duration-200 font-medium text-sm tracking-wide">
-                Projects
+        <ul className="hidden md:flex items-center gap-7">
+          {NAV_ITEMS.map((item) => (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                className="text-sm text-dark-grey dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors"
+              >
+                {item.label}
               </a>
             </li>
-            <li>
-              <a href="#contact" className="text-apple-gray-700 dark:text-apple-gray-300 hover:text-apple-blue-600 dark:hover:text-apple-blue-400 transition-all duration-200 font-medium text-sm tracking-wide">
-                Contact
-              </a>
-            </li>
-          </ul>
-        </div>
+          ))}
+        </ul>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2.5">
           <button
+            type="button"
             onClick={() => setDarkmode(!darkmode)}
-            className="p-2 rounded-apple text-apple-gray-600 dark:text-apple-gray-400 hover:bg-apple-gray-100 dark:hover:bg-apple-dark-800 hover:text-apple-blue-600 dark:hover:text-apple-blue-400 transition-all duration-200 apple-focus"
+            aria-label={darkmode ? "Switch to light mode" : "Switch to dark mode"}
+            className="w-8 h-8 rounded-full flex items-center justify-center text-dark-grey dark:text-gray-300 hover:bg-surface dark:hover:bg-white/10 hover:text-black dark:hover:text-white transition-colors"
           >
-            <BsFillMoonStarsFill className="text-lg" />
+            {darkmode ? (
+              <BsFillSunFill className="text-sm" />
+            ) : (
+              <BsFillMoonStarsFill className="text-xs" />
+            )}
           </button>
+
           <a
             href="/Vinka Alrezky As CV.pdf"
             download
-            className="apple-button bg-apple-blue-600 hover:bg-apple-blue-700 text-white px-6 py-2.5 rounded-apple font-medium text-sm flex items-center gap-2 shadow-apple apple-focus"
+            className="px-4 py-1.5 rounded-full text-xs font-medium bg-black text-white dark:bg-white dark:text-black border border-transparent hover:bg-white hover:text-black hover:border-black dark:hover:bg-black dark:hover:text-white dark:hover:border-white transition-colors"
           >
-            <AiOutlineDownload className="text-base" /> Resume
+            Resume
           </a>
 
-          {/* Mobile Menu Button */}
-          <button 
-            className="md:hidden p-2 rounded-apple text-apple-gray-600 dark:text-apple-gray-400 hover:bg-apple-gray-100 dark:hover:bg-apple-dark-800 transition-all duration-200"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded={isMenuOpen}
+            className="md:hidden w-8 h-8 rounded-full flex items-center justify-center text-black dark:text-white hover:bg-surface dark:hover:bg-white/10 transition-colors"
+            onClick={() => setIsMenuOpen((prev) => !prev)}
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {isMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M6 18L18 6M6 6l12 12" />
               ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 7h16M4 12h16M4 17h16" />
               )}
             </svg>
           </button>
         </div>
-      </div>
+      </nav>
 
-      {/* Mobile Navigation */}
       {isMenuOpen && (
-        <div className="md:hidden mt-6 glass-apple dark:glass-apple-dark rounded-apple-lg p-6 animate-scale-in">
-          <ul className="flex flex-col gap-4">
-            <li>
-              <a 
-                href="#about" 
-                className="block py-2 text-apple-gray-700 dark:text-apple-gray-300 hover:text-apple-blue-600 dark:hover:text-apple-blue-400 transition-all duration-200 font-medium"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                About
-              </a>
-            </li>
-            <li>
-              <a 
-                href="#experience" 
-                className="block py-2 text-apple-gray-700 dark:text-apple-gray-300 hover:text-apple-blue-600 dark:hover:text-apple-blue-400 transition-all duration-200 font-medium"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Experience
-              </a>
-            </li>
-            <li>
-              <a 
-                href="#skills" 
-                className="block py-2 text-apple-gray-700 dark:text-apple-gray-300 hover:text-apple-blue-600 dark:hover:text-apple-blue-400 transition-all duration-200 font-medium"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Skills
-              </a>
-            </li>
-
-            <li>
-              <a 
-                href="#projects" 
-                className="block py-2 text-apple-gray-700 dark:text-apple-gray-300 hover:text-apple-blue-600 dark:hover:text-apple-blue-400 transition-all duration-200 font-medium"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Projects
-              </a>
-            </li>
-            <li>
-              <a 
-                href="#contact" 
-                className="block py-2 text-apple-gray-700 dark:text-apple-gray-300 hover:text-apple-blue-600 dark:hover:text-apple-blue-400 transition-all duration-200 font-medium"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Contact
-              </a>
-            </li>
+        <div className="md:hidden border-t border-gray-200/70 dark:border-white/10 bg-white/95 dark:bg-black/95 px-5 py-4">
+          <ul className="flex flex-col gap-1">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  onClick={() => setIsMenuOpen(false)}
+                  className="block py-2 text-sm font-medium text-dark-grey dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       )}
-    </nav>
+    </header>
   );
-} 
+}
