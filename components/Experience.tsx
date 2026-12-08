@@ -156,13 +156,13 @@ function TimelineRow({
     <div className="relative pl-10">
       {!isLast && (
         <span
-          className="absolute left-[5px] top-3 -bottom-7 border-l border-gray-300 dark:border-white/15"
+          className="absolute left-[5px] top-3 -bottom-7 border-l border-apple-blue-200 dark:border-apple-blue-600/30"
           aria-hidden="true"
         />
       )}
 
       <span
-        className="absolute left-0 top-1.5 w-3 h-3 rounded-full bg-white dark:bg-black border-2 border-gray-400 dark:border-gray-500"
+        className="absolute left-0 top-1.5 w-3 h-3 rounded-full bg-white dark:bg-black border-2 border-apple-blue-600 dark:border-apple-blue-400"
         aria-hidden="true"
       />
 
@@ -171,7 +171,7 @@ function TimelineRow({
           {item.title}
         </h3>
 
-        <span className="text-xs md:text-sm text-dark-grey dark:text-gray-400 tabular-nums">
+        <span className="text-xs md:text-sm font-medium text-apple-blue-600 dark:text-apple-blue-400 tabular-nums">
           {item.year}
         </span>
       </div>
@@ -261,7 +261,7 @@ function ExpandableTimelineSection({
           onClick={onToggle}
           aria-expanded={isOpen}
           aria-controls={sectionId}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-black dark:border-white text-sm text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors duration-200"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-apple-blue-600 dark:border-apple-blue-400 text-sm font-medium text-apple-blue-600 dark:text-apple-blue-400 hover:bg-apple-blue-600 hover:text-white dark:hover:bg-apple-blue-600 dark:hover:text-white transition-colors duration-200"
         >
           <span>{isOpen ? "Show less" : buttonLabel}</span>
 

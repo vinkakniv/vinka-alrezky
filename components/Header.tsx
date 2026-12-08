@@ -26,9 +26,9 @@ export default function Header({ darkmode, setDarkmode }: HeaderProps) {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
-          className="text-base font-semibold tracking-tight text-black dark:text-white hover:opacity-70 transition-opacity"
+          className="text-base font-semibold tracking-tight text-black dark:text-white hover:text-apple-blue-600 dark:hover:text-apple-blue-400 transition-colors"
         >
-          VA
+          VA<span className="text-apple-blue-600 dark:text-apple-blue-400">.</span>
         </a>
 
         <ul className="hidden md:flex items-center gap-7">
@@ -36,7 +36,7 @@ export default function Header({ darkmode, setDarkmode }: HeaderProps) {
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
-                className="text-sm text-dark-grey dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors"
+                className="text-sm text-dark-grey dark:text-gray-400 hover:text-apple-blue-600 dark:hover:text-apple-blue-400 transition-colors"
               >
                 {item.label}
               </a>
@@ -49,7 +49,7 @@ export default function Header({ darkmode, setDarkmode }: HeaderProps) {
             type="button"
             onClick={() => setDarkmode(!darkmode)}
             aria-label={darkmode ? "Switch to light mode" : "Switch to dark mode"}
-            className="w-8 h-8 rounded-full flex items-center justify-center text-dark-grey dark:text-gray-300 hover:bg-surface dark:hover:bg-white/10 hover:text-black dark:hover:text-white transition-colors"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-dark-grey dark:text-gray-300 hover:bg-apple-blue-50 dark:hover:bg-white/10 hover:text-apple-blue-600 dark:hover:text-apple-blue-400 transition-colors"
           >
             {darkmode ? (
               <BsFillSunFill className="text-sm" />
@@ -61,7 +61,7 @@ export default function Header({ darkmode, setDarkmode }: HeaderProps) {
           <a
             href="/Vinka Alrezky As CV.pdf"
             download
-            className="px-4 py-1.5 rounded-full text-xs font-medium bg-black text-white dark:bg-white dark:text-black border border-transparent hover:bg-white hover:text-black hover:border-black dark:hover:bg-black dark:hover:text-white dark:hover:border-white transition-colors"
+            className="px-4 py-1.5 rounded-full text-xs font-medium bg-apple-blue-600 hover:bg-apple-blue-700 text-white transition-colors"
           >
             Resume
           </a>

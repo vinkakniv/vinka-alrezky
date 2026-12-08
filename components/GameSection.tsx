@@ -288,7 +288,7 @@ export default function GameSection() {
           <button
             type="button"
             onClick={startGame}
-            className="px-6 py-2.5 rounded-full bg-black text-white dark:bg-white dark:text-black border border-transparent hover:bg-white hover:text-black hover:border-black dark:hover:bg-black dark:hover:text-white dark:hover:border-white text-sm font-medium transition-colors"
+            className="px-6 py-2.5 rounded-full bg-apple-blue-600 hover:bg-apple-blue-700 text-white text-sm font-medium transition-colors"
           >
             Start Game
           </button>
@@ -296,7 +296,7 @@ export default function GameSection() {
           <button
             type="button"
             onClick={stopGame}
-            className="px-6 py-2.5 rounded-full border border-black dark:border-white text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black text-sm font-medium transition-colors"
+            className="px-6 py-2.5 rounded-full border border-apple-blue-600 dark:border-apple-blue-400 text-apple-blue-600 dark:text-apple-blue-400 hover:bg-apple-blue-600 hover:text-white transition-colors text-sm font-medium"
           >
             Reset
           </button>
@@ -417,7 +417,7 @@ export default function GameSection() {
               <button
                 type="button"
                 onClick={startGame}
-                className="px-6 py-2.5 rounded-full bg-black text-white dark:bg-white dark:text-black text-sm font-medium hover:opacity-85 transition-opacity"
+                className="px-6 py-2.5 rounded-full bg-apple-blue-600 hover:bg-apple-blue-700 text-white text-sm font-medium transition-colors"
               >
                 Play Again
               </button>

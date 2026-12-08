@@ -16,14 +16,14 @@ export default function Hero() {
       </div>
 
       {/* Greeting & Name */}
-      <p className="text-base md:text-lg text-dark-grey dark:text-gray-400 mb-2">
+      <p className="text-base md:text-lg font-medium text-apple-blue-600 dark:text-apple-blue-400 mb-2">
         Hi, I&apos;m
       </p>
       <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-black dark:text-white mb-3">
         Vinka Alrezky As
       </h1>
       <p className="text-sm md:text-base font-medium text-dark-grey dark:text-gray-400 mb-8">
-        Computer Science Graduate at Universitas Indonesia · Tech Enthusiast
+        Computer Science Student at Universitas Indonesia · Tech Enthusiast
       </p>
 
       {/* About Me */}
@@ -31,14 +31,14 @@ export default function Hero() {
         With a background in Computer Science, I enjoy <strong>solving problems</strong> by understanding needs, analyzing systems, and figuring out how technology can provide practical solutions. I'm particularly interested in <strong>solution architecture</strong>, <strong>product management</strong>, and <strong>system analysis</strong>, especially in projects where technology can create <strong>meaningful impact</strong>.
       </p>
 
-      {/* Monochrome Social Links */}
+      {/* Social Links */}
       <div className="flex items-center justify-center gap-6">
         <a
           href="https://github.com/vinkakniv"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub"
-          className="text-black dark:text-white hover:scale-110 transition-transform duration-200"
+          className="text-black dark:text-white hover:text-apple-blue-600 dark:hover:text-apple-blue-400 hover:scale-110 transition-all duration-200"
         >
           <AiFillGithub className="text-2xl" />
         </a>
@@ -47,14 +47,14 @@ export default function Hero() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn"
-          className="text-black dark:text-white hover:scale-110 transition-transform duration-200"
+          className="text-black dark:text-white hover:text-apple-blue-600 dark:hover:text-apple-blue-400 hover:scale-110 transition-all duration-200"
         >
           <AiFillLinkedin className="text-2xl" />
         </a>
         <a
           href="mailto:vinka.aeris@gmail.com"
           aria-label="Email"
-          className="text-black dark:text-white hover:scale-110 transition-transform duration-200"
+          className="text-black dark:text-white hover:text-apple-blue-600 dark:hover:text-apple-blue-400 hover:scale-110 transition-all duration-200"
         >
           <AiOutlineMail className="text-2xl" />
         </a>

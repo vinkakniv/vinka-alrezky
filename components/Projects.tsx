@@ -226,8 +226,8 @@ export default function Projects() {
                 onClick={() => setSelectedCategory(category)}
                 className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200 ${
                   active
-                    ? "bg-black text-white dark:bg-white dark:text-black"
-                    : "bg-surface dark:bg-white/10 text-dark-grey dark:text-gray-300 hover:text-black dark:hover:text-white"
+                    ? "bg-apple-blue-600 text-white"
+                    : "bg-surface dark:bg-white/10 text-dark-grey dark:text-gray-300 hover:text-apple-blue-600 dark:hover:text-apple-blue-400"
                 }`}
               >
                 {category}
@@ -260,10 +260,10 @@ export default function Projects() {
             >
               <div className="p-6 md:p-7">
                 <div className="flex items-baseline justify-between gap-4 mb-1.5">
-                  <h3 className="text-2xl md:text-3xl font-semibold tracking-tight text-black dark:text-white">
+                  <h3 className="text-2xl md:text-3xl font-semibold tracking-tight text-black dark:text-white group-hover:text-apple-blue-600 dark:group-hover:text-apple-blue-400 transition-colors">
                     {project.title}
                   </h3>
-                  <span className="text-xs md:text-sm text-dark-grey dark:text-gray-400 shrink-0">
+                  <span className="text-xs md:text-sm font-medium text-apple-blue-600 dark:text-apple-blue-400 shrink-0">
                     {project.category}
                   </span>
                 </div>
@@ -352,7 +352,7 @@ export default function Projects() {
                 {activeProject.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="px-3 py-1 rounded-full text-xs font-medium bg-surface dark:bg-white/10 text-black dark:text-gray-200"
+                    className="px-3 py-1 rounded-full text-xs font-medium bg-apple-blue-50 dark:bg-apple-blue-600/15 text-apple-blue-600 dark:text-apple-blue-400"
                   >
                     {tech}
                   </span>
@@ -366,7 +366,7 @@ export default function Projects() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium bg-black text-white dark:bg-white dark:text-black border border-transparent hover:bg-white hover:text-black hover:border-black dark:hover:bg-black dark:hover:text-white dark:hover:border-white transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium bg-apple-blue-600 hover:bg-apple-blue-700 text-white transition-colors"
                   >
                     {link.icon}
                     <span>{link.text}</span>

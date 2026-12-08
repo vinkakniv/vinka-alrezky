@@ -116,7 +116,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setShowGameSection(true)}
-                  className="px-6 py-2.5 rounded-full text-sm font-medium bg-black text-white dark:bg-white dark:text-black border border-transparent hover:bg-white hover:text-black hover:border-black dark:hover:bg-black dark:hover:text-white dark:hover:border-white transition-colors"
+                  className="px-6 py-2.5 rounded-full text-sm font-medium bg-apple-blue-600 hover:bg-apple-blue-700 text-white transition-colors"
                 >
                   Play Mini Game
                 </button>

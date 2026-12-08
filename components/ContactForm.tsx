@@ -79,7 +79,7 @@ export default function ContactForm() {
               href="mailto:vinka.aeris@gmail.com"
               className="flex items-center gap-3 min-w-0"
             >
-              <AiOutlineMail className="text-xl text-black dark:text-white shrink-0" />
+              <AiOutlineMail className="text-xl text-apple-blue-600 dark:text-apple-blue-400 shrink-0" />
               <div className="min-w-0">
                 <p className="text-xs text-dark-grey dark:text-gray-400">Email</p>
                 <p className="text-sm font-medium text-black dark:text-white truncate">
@@ -91,7 +91,7 @@ export default function ContactForm() {
               type="button"
               onClick={handleCopyEmail}
               aria-label="Copy email"
-              className="px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-white/10 text-black dark:text-white border border-gray-200 dark:border-white/10 inline-flex items-center gap-1 shrink-0"
+              className="px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-white/10 text-apple-blue-600 dark:text-apple-blue-400 border border-gray-200 dark:border-white/10 inline-flex items-center gap-1 shrink-0"
             >
               {copied ? (
                 <>
@@ -111,9 +111,9 @@ export default function ContactForm() {
             href="https://github.com/vinkakniv"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 p-4 rounded-2xl bg-surface dark:bg-[#161617] border border-black/[0.04] dark:border-white/[0.08] hover:border-black/15 dark:hover:border-white/20 transition-colors"
+            className="flex items-center gap-3 p-4 rounded-2xl bg-surface dark:bg-[#161617] border border-black/[0.04] dark:border-white/[0.08] hover:border-apple-blue-600/30 dark:hover:border-apple-blue-400/30 transition-colors"
           >
-            <AiFillGithub className="text-xl text-black dark:text-white shrink-0" />
+            <AiFillGithub className="text-xl text-apple-blue-600 dark:text-apple-blue-400 shrink-0" />
             <div>
               <p className="text-xs text-dark-grey dark:text-gray-400">GitHub</p>
               <p className="text-sm font-medium text-black dark:text-white">vinkakniv</p>
@@ -124,9 +124,9 @@ export default function ContactForm() {
             href="https://www.linkedin.com/in/vinka-alrezky-a-6b6a19245/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 p-4 rounded-2xl bg-surface dark:bg-[#161617] border border-black/[0.04] dark:border-white/[0.08] hover:border-black/15 dark:hover:border-white/20 transition-colors"
+            className="flex items-center gap-3 p-4 rounded-2xl bg-surface dark:bg-[#161617] border border-black/[0.04] dark:border-white/[0.08] hover:border-apple-blue-600/30 dark:hover:border-apple-blue-400/30 transition-colors"
           >
-            <AiFillLinkedin className="text-xl text-black dark:text-white shrink-0" />
+            <AiFillLinkedin className="text-xl text-apple-blue-600 dark:text-apple-blue-400 shrink-0" />
             <div>
               <p className="text-xs text-dark-grey dark:text-gray-400">LinkedIn</p>
               <p className="text-sm font-medium text-black dark:text-white">Vinka Alrezky As</p>
@@ -153,7 +153,7 @@ export default function ContactForm() {
                   name="name"
                   value={form.name}
                   onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-black border border-gray-200 dark:border-white/15 text-sm text-black dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-black border border-gray-200 dark:border-white/15 text-sm text-black dark:text-white focus:outline-none focus:border-apple-blue-600 dark:focus:border-apple-blue-400 transition-colors"
                   required
                 />
               </div>
@@ -171,7 +171,7 @@ export default function ContactForm() {
                   name="email"
                   value={form.email}
                   onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-black border border-gray-200 dark:border-white/15 text-sm text-black dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-black border border-gray-200 dark:border-white/15 text-sm text-black dark:text-white focus:outline-none focus:border-apple-blue-600 dark:focus:border-apple-blue-400 transition-colors"
                   required
                 />
               </div>
@@ -190,7 +190,7 @@ export default function ContactForm() {
                 rows={4}
                 value={form.message}
                 onChange={handleChange}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-black border border-gray-200 dark:border-white/15 text-sm text-black dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-black border border-gray-200 dark:border-white/15 text-sm text-black dark:text-white focus:outline-none focus:border-apple-blue-600 dark:focus:border-apple-blue-400 transition-colors resize-none"
                 required
               ></textarea>
             </div>
@@ -205,7 +205,7 @@ export default function ContactForm() {
             <button
               type="submit"
               disabled={loading}
-              className={`px-6 py-2.5 rounded-full text-sm font-medium bg-black text-white dark:bg-white dark:text-black border border-transparent hover:bg-white hover:text-black hover:border-black dark:hover:bg-black dark:hover:text-white dark:hover:border-white transition-colors ${
+              className={`px-6 py-2.5 rounded-full text-sm font-medium bg-apple-blue-600 hover:bg-apple-blue-700 text-white transition-colors ${
                 loading ? "opacity-50 cursor-not-allowed" : ""
               }`}
             >

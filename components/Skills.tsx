@@ -54,12 +54,21 @@ export default function Skills() {
   return (
     <div className="py-8 md:py-10">
       <div className="relative bg-white dark:bg-[#111111] rounded-2xl border border-gray-200 dark:border-white/10 py-8 md:py-10 overflow-hidden">
-        {/* Subtle Apple-like dot grid */}
+        {/* Minimal precision grid lines */}
         <div
-          className="absolute inset-0 pointer-events-none opacity-60 dark:opacity-15"
+          className="absolute inset-0 pointer-events-none opacity-80 dark:hidden"
           style={{
-            backgroundImage: "radial-gradient(circle, #e5e7eb 2px, transparent 1px)",
-            backgroundSize: "36px 36px",
+            backgroundImage:
+              "linear-gradient(to right, rgba(0, 112, 243, 0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 112, 243, 0.055) 1px, transparent 1px)",
+            backgroundSize: "40px 40px",
+          }}
+        />
+        <div
+          className="absolute inset-0 pointer-events-none hidden dark:block"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(0, 112, 243, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 112, 243, 0.1) 1px, transparent 1px)",
+            backgroundSize: "40px 40px",
           }}
         />
 
