@@ -77,12 +77,12 @@ export default function Home() {
             <Skills />
           </section>
 
-          <section id="experience">
-            <Experience />
-          </section>
-
           <section id="projects">
             <Projects />
+          </section>
+
+          <section id="experience">
+            <Experience />
           </section>
 
           {/* Pikachu 3D & Mini-Game */}
